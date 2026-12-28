@@ -18,15 +18,16 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip RadarScannerAndroid.zip
+        run: |
+          unzip -o RadarScannerAndroid.zip -d .
 
       - name: Build APK
         run: gradle -p RadarScannerAndroid assembleDebug
